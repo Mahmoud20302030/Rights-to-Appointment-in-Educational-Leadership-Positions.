@@ -1,0 +1,354 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة القانونية المطورة | أ. محمود محمد</title>
+    <style>
+        :root {
+            --navy: #002147;
+            --gold: #C5A059;
+            --white: #ffffff;
+            --dark-gold: #a68549;
+            --bg: #f0f2f5;
+            --shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
+        
+        body { background-color: var(--bg); color: var(--navy); scroll-behavior: smooth; }
+
+        /* الهيدر الاحترافي */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, #003366 100%);
+            color: var(--gold);
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 6px solid var(--gold);
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 { font-size: 2.2rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+
+        /* القائمة */
+        nav {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 8px;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover { background: var(--navy); color: var(--gold); border-color: var(--gold); }
+
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+
+        /* قسم الحالة الشخصية */
+        .case-box {
+            background: var(--white);
+            border-right: 15px solid var(--navy);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .case-box::before {
+            content: "ملف القضية";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 5px 20px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        /* البحث */
+        .search-bar {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            outline: none;
+        }
+
+        /* البطاقات القانونية */
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            border-top: 4px solid var(--gold);
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+
+        .card-tag {
+            background: #eef2f7;
+            color: var(--navy);
+            padding: 4px 12px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            align-self: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .card-title { font-size: 1.3rem; margin-bottom: 15px; color: var(--navy); }
+
+        .card-body { color: #444; margin-bottom: 20px; line-height: 1.8; text-align: justify; }
+
+        .btn-detail {
+            background: var(--navy);
+            color: var(--gold);
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-detail:hover { background: var(--gold); color: var(--navy); }
+
+        .hidden-content { display: none; padding-top: 15px; border-top: 1px solid #eee; margin-top: 15px; color: #d9534f; font-weight: 500; }
+
+        /* القسم ثلاثي الأبعاد */
+        .final-maxim {
+            margin-top: 60px;
+            padding: 80px 20px;
+            text-align: center;
+            background: var(--navy);
+            border-radius: 20px;
+            perspective: 1000px;
+        }
+
+        .text-3d {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            transition: transform 0.5s;
+            text-shadow: 
+                0 1px 0 #ccc, 
+                0 2px 0 #c9c9c9, 
+                0 3px 0 #bbb, 
+                0 4px 0 #b9b9b9, 
+                0 5px 0 #aaa, 
+                0 6px 1px rgba(0,0,0,.1), 
+                0 0 5px rgba(0,0,0,.1), 
+                0 1px 3px rgba(0,0,0,.3), 
+                0 3px 5px rgba(0,0,0,.2), 
+                0 5px 10px rgba(0,0,0,.25), 
+                0 10px 10px rgba(0,0,0,.2), 
+                0 20px 20px rgba(0,0,0,.15);
+        }
+
+        .text-3d:hover {
+            transform: rotateX(15deg) rotateY(-15deg);
+        }
+
+        /* الفوتر */
+        footer {
+            background: #00152e;
+            color: var(--white);
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-name { font-size: 1.8rem; color: var(--gold); margin-bottom: 10px; letter-spacing: 2px; }
+
+        @media (max-width: 768px) {
+            .text-3d { font-size: 2.5rem; }
+            header h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>الموسوعة القانونية التفاعلية للطعن والتعويض</h1>
+    <p>خاص بمسابقات مدير إدارة تعليمية (2021 - 2024)</p>
+</header>
+
+<nav>
+    <a href="#home">ملف الحالة</a>
+    <a href="#rights">الأحقية والتعويض</a>
+    <a href="#rulings">موسوعة الأحكام</a>
+    <a href="#pres">التقادم والحق</a>
+</nav>
+
+<div class="container">
+    <section id="home" class="case-box">
+        <h2>تقرير المركز القانوني للمترشح: محمود محمد</h2>
+        <p style="margin-top: 15px;">بناءً على التقدم لمسابقتين رسميتين (2021 و 2024) واجتياز المقابلات، وحيث أن الإدارة لم تعلن النتيجة، فإنك تتواجد الآن في وضع **القرار السلبي بالامتناع**، وهو قرار مستمر يفتح باب الطعن والتعويض عن السنين المهدرة.</p>
+        <div style="margin-top: 20px; color: var(--gold); font-weight: bold;">
+            📍 إجمالي مدة الانتظار غير المشروع: 5 سنوات تقريباً.
+        </div>
+    </section>
+
+    <input type="text" class="search-bar" id="searchBox" placeholder="ابحث عن: تعويض، إهمال، فوات فرصة، حكم محكمة..." onkeyup="search()">
+
+    <h2 class="section-title" id="rights">⚖️ الأحقية ومبادئ التعويض</h2>
+    <div class="grid" id="rightsGrid">
+        </div>
+
+    <h2 class="section-title" id="rulings">🏛️ سوابق أحكام مجلس الدولة (التعويض والإلغاء)</h2>
+    <div class="grid" id="rulingsGrid">
+        </div>
+
+    <section id="pres" class="final-maxim">
+        <div class="text-3d">الحق لا يسقط بالتقادم</div>
+        <p style="color: var(--gold); margin-top: 30px; font-size: 1.2rem;">
+            خاصة في القرارات السلبية المستمرة.. حقك في معرفة نتيجتك وحقك في التعويض قائم بقوة القانون.
+        </p>
+    </section>
+</div>
+
+<footer>
+    <div class="footer-name">Designed and Developed by Mahmoud Mohamed</div>
+    <div style="font-size: 1.1rem; opacity: 0.8; margin-bottom: 15px;">All Rights Reserved ® 2026</div>
+    <div style="color: var(--gold); font-style: italic; font-size: 1.3rem;">ولا تنسونا من خالص دعائكم بظهر الغيب</div>
+</footer>
+
+<script>
+    // بيانات الأحقية والتعويض
+    const rights = [
+        {
+            tag: "مسؤولية إدارية",
+            title: "عناصر التعويض عن السنين المهدرة",
+            body: "يحق لك المطالبة بتعويض مادي عن الفرق في الراتب والعلاوات التي فاتتك منذ 2021، وتعويض أدبي عن حالة القلق والتوتر وانتظار النتيجة لسنوات.",
+            more: "الخطأ: تأخير الإعلان. الضرر: فوات أقدمية المنصب. العلاقة السببية: مباشرة."
+        },
+        {
+            tag: "قانون 155",
+            title: "حق الأقدمية في الكادر",
+            body: "قانون الكادر الخاص يربط الترقية بالمسابقات. الامتناع عن إعلان نتيجة 2021 هو تعطيل لمسار وظيفي محمي قانوناً.",
+            more: "المادة 79 من القانون تُلزم بتكافؤ الفرص، وتكرار المسابقة في 2024 دون حسم 2021 هو تخبط إداري يستوجب التعويض."
+        },
+        {
+            tag: "مبدأ قانوني",
+            title: "فوات الفرصة (Loss of Opportunity)",
+            body: "مبدأ مستقر في مجلس الدولة: حتى لو لم يكن التعيين مؤكداً، فإن 'حرمانك من فرصة المنافسة العادلة' في حد ذاته ضرر يوجب التعويض.",
+            more: "تأخيرك من 2021 إلى 2026 يعني ضياع 5 سنوات من الخبرة القيادية التي لا تُعوض بمجرد التعيين اللاحق."
+        }
+    ];
+
+    // بيانات الأحكام القضائية المتخصصة
+    const rulings = [
+        {
+            tag: "المحكمة الإدارية العليا",
+            title: "حكم التعويض عن مسابقات الوظائف",
+            body: "قضت المحكمة بأن سكون الإدارة عن إعلان النتيجة لأكثر من مدة معقولة يمثل خطأً مرفقياً جسيماً.",
+            more: "رقم القضية: 4668 لسنة 46 ق. عليا - المبدأ: إلزام الإدارة بتعويض المتقدم عن الضرر المعنوي والمادي."
+        },
+        {
+            tag: "محكمة القضاء الإداري",
+            title: "إلغاء القرار السلبي بالامتناع",
+            body: "اعتبار عدم رد جهة الإدارة على طلب المتقدم لمعرفة نتيجته بمثابة قرار سلبي يُلغى مع ما يترتب عليه من آثار.",
+            more: "يجب على وزارة التعليم إعلان الترتيب النهائي للمتقدمين في مسابقتي 2021 و2024 فوراً."
+        },
+        {
+            tag: "مجلس الدولة",
+            title: "التعويض عن إهدار الأقدمية",
+            body: "حكم يقضي بإرجاع أقدمية موظف لتاريخ المسابقة الأولى التي تم إهمالها، وتعويضه عن كل شهر تأخير.",
+            more: "هذا هو سندك في المطالبة بأن يكون تعيينك (في حال الفوز) بأثر رجعي من تاريخ مسابقة 2021."
+        }
+    ];
+
+    function loadContent() {
+        const rGrid = document.getElementById('rightsGrid');
+        rGrid.innerHTML = rights.map((item, i) => `
+            <div class="card">
+                <div>
+                    <span class="card-tag">${item.tag}</span>
+                    <h3 class="card-title">${item.title}</h3>
+                    <p class="card-body">${item.body}</p>
+                </div>
+                <button class="btn-detail" onclick="toggle(${i}, 'r')">التفصيل القانوني</button>
+                <div id="r-${i}" class="hidden-content">${item.more}</div>
+            </div>
+        `).join('');
+
+        const jGrid = document.getElementById('rulingsGrid');
+        jGrid.innerHTML = rulings.map((item, i) => `
+            <div class="card">
+                <div>
+                    <span class="card-tag">${item.tag}</span>
+                    <h3 class="card-title">${item.title}</h3>
+                    <p class="card-body">${item.body}</p>
+                </div>
+                <button class="btn-detail" onclick="toggle(${i}, 'j')">نص الحكم والمبدأ</button>
+                <div id="j-${i}" class="hidden-content">${item.more}</div>
+            </div>
+        `).join('');
+    }
+
+    function toggle(i, type) {
+        const el = document.getElementById(`${type}-${i}`);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function search() {
+        let filter = document.getElementById('searchBox').value.toLowerCase();
+        let cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            if (card.innerText.toLowerCase().includes(filter)) {
+                card.style.display = "flex";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+
+    window.onload = loadContent;
+</script>
+
+</body>
+</html>
+
